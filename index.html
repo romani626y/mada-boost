@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MADA BOOST</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b120f;color:white;font-family:Arial,sans-serif}
+header{padding:20px;background:#14251c;display:flex;justify-content:space-between;align-items:center}
+.logo{color:#38dc87;font-size:24px;font-weight:bold}
+button{background:#20bd70;color:#07150d;border:0;padding:13px 18px;border-radius:9px;font-weight:bold;cursor:pointer}
+main{max-width:700px;margin:auto;padding:20px}
+h1{color:#38dc87}
+p{color:#b9c9bf;line-height:1.6}
+.panel{background:#14251c;padding:20px;border-radius:15px;margin:18px 0}
+input,select{width:100%;padding:14px;margin:8px 0;background:#0b120f;border:1px solid #345442;border-radius:8px;color:white}
+.card{background:#192a20;padding:17px;border-radius:12px;margin:12px 0;border:1px solid #294b36}
+.card h3{margin-top:0}
+.hidden{display:none}
+.small{font-size:12px;color:#91a99a}
+a{color:#38dc87;cursor:pointer}
+footer{text-align:center;padding:25px;color:#91a99a}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">MADA BOOST 🚀</div>
+<div>Digital Services</div>
+</header>
+
+<main>
+<section id="welcome">
+<h1>BOOST YOUR SOCIAL MEDIA</h1>
+<p>Ampitomboy ny tambajotra sosialinao miaraka amin'ny MADA BOOST.</p>
+
+<div class="panel">
+<h2>Créer un compte</h2>
+<p>Misorata anarana aloha vao afaka manao commande.</p>
+<input id="name" placeholder="Anaranao">
+<input id="email" type="email" placeholder="Email">
+<input id="phone" placeholder="Téléphone">
+<input id="password" type="password" placeholder="Mot de passe">
+<button onclick="register()">S'inscrire</button>
+<p class="small">Efa manana compte? <a onclick="showLogin()">Connexion</a></p>
+</div>
+</section>
+
+<section id="login" class="hidden">
+<div class="panel">
+<h2>Connexion</h2>
+<input id="loginEmail" type="email" placeholder="Email">
+<input id="loginPassword" type="password" placeholder="Mot de passe">
+<button onclick="signin()">Se connecter</button>
+<p><a onclick="showRegister()">Créer un compte</a></p>
+</div>
+</section>
+
+<section id="dashboard" class="hidden">
+<h1>Bienvenue sur MADA BOOST !</h1>
+<p id="userName"></p>
+<div class="panel">
+<h2>Nos services</h2>
+<div class="card">
+<h3>📘 Facebook</h3>
+<p>Followers • Likes • Réactions • Vues</p>
+<button onclick="order('Facebook')">Commander</button>
+</div>
+<div class="card">
+<h3>📸 Instagram</h3>
+<p>Followers • Likes • Vues</p>
+<button onclick="order('Instagram')">Commander</button>
+</div>
+<div class="card">
+<h3>🎵 TikTok</h3>
+<p>Followers • Likes • Vues</p>
+<button onclick="order('TikTok')">Commander</button>
+</div>
+<div class="card">
+<h3>▶️ YouTube</h3>
+<p>Abonnés • Likes • Vues</p>
+<button onclick="order('YouTube')">Commander</button>
+</div>
+</div>
+<div class="panel hidden" id="orderPanel">
+<h2>Nouvelle commande</h2>
+<p id="selected"></p>
+<select id="service">
+<option>Followers</option>
+<option>Likes</option>
+<option>Réactions</option>
+<option>Vues</option>
+</select>
+<input id="quantity" type="number" placeholder="Quantité">
+<input id="link" placeholder="Lien du profil ou publication">
+<button onclick="sendOrder()">Valider</button>
+</div>
+<div class="panel">
+<h2>Mes commandes</h2>
+<div id="orders">Aucune commande.</div>
+</div>
+<button onclick="logout()">Déconnexion</button>
+</section>
+</main>
+
+<footer>© 2026 MADA BOOST - Digital Services</footer>
+
+<script>
+let currentPlatform="";
+let orders=[];
+
+function showLogin(){
+welcome.classList.add('hidden');
+login.classList.remove('hidden');
+}
+function showRegister(){
+login.classList.add('hidden');
+welcome.classList.remove('hidden');
+}
+function register(){
+let n=name.value.trim();
+let e=email.value.trim();
+let p=password.value;
+if(!n||!e||!p){alert("Fenoy daholo ny saha.");return;}
+localStorage.setItem("madaDemo",JSON.stringify({name:n,email:e,password:p}));
+alert("Compte demo créé ! Connectez-vous.");
+showLogin();
+}
+function signin(){
+let u=JSON.parse(localStorage.getItem("madaDemo")||"null");
+if(!u||u.email!==loginEmail.value.trim()||u.password!==loginPassword.value){
+alert("Email na mot de passe diso.");
+return;
+}
+welcome.classList.add('hidden');
+login.classList.add('hidden');
+dashboard.classList.remove('hidden');
+userName.textContent="Bonjour "+u.name;
+}
+function order(platform){
+currentPlatform=platform;
+selected.textContent="Plateforme : "+platform;
+orderPanel.classList.remove('hidden');
+}
+function sendOrder(){
+if(!quantity.value||Number(quantity.value)<=0||!link.value.trim()){
+alert("Fenoy ny quantité sy lien.");
+return;
+}
+orders.push(currentPlatform+" - "+service.value+" - "+quantity.value+" - "+link.value);
+document.getElementById("orders").innerHTML=orders.map(x=>"<p>"+x+"</p>").join("");
+alert("Commande demo enregistrée.");
+orderPanel.classList.add('hidden');
+}
+function logout(){
+dashboard.classList.add('hidden');
+welcome.classList.remove('hidden');
+}
+</script>
+</body>
+</html>
